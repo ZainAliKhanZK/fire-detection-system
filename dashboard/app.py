@@ -15,6 +15,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 import pandas as pd
 import streamlit as st
+from webcam import start_webcam
 
 from src.alerts import AlertConfig, AlertManager
 from src.camera import MOBILE_LABEL, WEBCAM_LABEL, CameraError, CameraStream, normalize_stream_url
@@ -164,9 +165,16 @@ def _ensure_live_view() -> int | None:
 _ensure_live_view()
 
 
+
+st.title("Fire Detection System")
+
+start_webcam()
+
+
 # ----------------------------------------------------------------------- Sidebar
 with st.sidebar:
     st.header("🎛️ Camera controls")
+    
 
     current_service = st.session_state.get("service")
     running = bool(current_service is not None and current_service.is_running)
