@@ -15,7 +15,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 import pandas as pd
 import streamlit as st
-from webcam import start_webcam
+from src.webcam import start_webcam
 
 from src.alerts import AlertConfig, AlertManager
 from src.camera import MOBILE_LABEL, WEBCAM_LABEL, CameraError, CameraStream, normalize_stream_url
