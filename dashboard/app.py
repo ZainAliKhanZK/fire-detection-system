@@ -36,6 +36,8 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
+
+
 # --------------------------------------------------------------------------- CSS
 st.markdown(
     """
@@ -166,9 +168,11 @@ _ensure_live_view()
 
 
 
-st.title("Fire Detection System")
+# st.title("Fire Detection System")
 
-start_webcam()
+# start_webcam()
+
+webcam_ctx = start_webcam()
 
 
 # ----------------------------------------------------------------------- Sidebar
