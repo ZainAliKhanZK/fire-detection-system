@@ -1,8 +1,10 @@
 
 import av
-import cv2
 import streamlit as st
-from streamlit_webrtc import webrtc_streamer, VideoProcessorBase
+from streamlit_webrtc import (
+    webrtc_streamer,
+    VideoProcessorBase,
+)
 
 
 class WebcamProcessor(VideoProcessorBase):
@@ -10,9 +12,8 @@ class WebcamProcessor(VideoProcessorBase):
     def recv(self, frame):
         img = frame.to_ndarray(format="bgr24")
 
-        # Your YOLO fire detection goes here
-        # results = model(img)
-        # img = results[0].plot()
+        # Video frames will be connected to YOLO detection
+        # in the next integration step.
 
         return av.VideoFrame.from_ndarray(
             img,
@@ -22,12 +23,25 @@ class WebcamProcessor(VideoProcessorBase):
 
 def start_webcam():
 
-    webrtc_streamer(
+    rtc_configuration = {
+        "iceServers": [
+            {
+                "urls": [
+                    "stun:stun.l.google.com:19302"
+                ]
+            }
+        ]
+    }
+
+    ctx = webrtc_streamer(
         key="fire-detection-camera",
         video_processor_factory=WebcamProcessor,
+        rtc_configuration=rtc_configuration,
         media_stream_constraints={
             "video": True,
             "audio": False
         },
-        async_processing=True
+        async_processing=True,
     )
+
+    return ctx
